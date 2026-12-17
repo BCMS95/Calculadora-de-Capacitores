@@ -1310,6 +1310,85 @@ body{background:#111317!important;color:#edf0f2;font-family:var(--font)!importan
 #tbNotesList .tb-fields span{color:#91adba}
 @media(min-width:900px){.tb-workspace{grid-template-columns:1fr 1fr}.tb-project-card{grid-column:1/-1}.tb-workspace>.panel:last-child{grid-column:1/-1}}
 @media(max-width:650px){#tbNotesList .tb-fields{grid-template-columns:1fr}}
+
+/* Identidade cromática independente por área; a seletora principal permanece neutra. */
+#appScreen .lab-module-nav{
+  background:linear-gradient(110deg,#202833,#1a222c)!important;
+  border:1px solid #718397!important;
+  box-shadow:inset 0 1px 0 #ffffff0b,0 8px 22px #0003!important;
+}
+#appScreen .lab-module-selector,
+#appScreen .lab-module-selector[data-mode],
+#appScreen .lab-module-selector[data-mode="simple"],
+#appScreen .lab-module-selector[data-mode="converter"],
+#appScreen .lab-module-selector[data-mode="tapeboard"],
+#appScreen .lab-module-selector[data-mode="library"]{
+  background:linear-gradient(135deg,#293746,#202b37)!important;
+  border:1px solid #91a5b8!important;
+  box-shadow:0 0 0 1px #ffffff08,inset 0 1px 0 #ffffff0c!important;
+}
+#appScreen .lab-module-selector .lab-module-led,
+#appScreen .lab-module-selector[data-mode] .lab-module-led{
+  background:#c6d5e2!important;box-shadow:0 0 11px #b9d2e788!important;
+}
+#appScreen .lab-module-selector>label,
+#appScreen .lab-module-selector[data-mode]>label{color:#e0eaf2!important}
+#appScreen .lab-module-selector #labModuleSelect,
+#appScreen .lab-module-selector[data-mode] #labModuleSelect{
+  background:#111b26!important;border:1px solid #8198ad!important;color:#f0f5f8!important;
+}
+#appScreen .lab-module-helper{color:#c0ccd7!important}
+
+/* 00 — Consulta Simples: laranja */
+#appScreen #simple{--section-accent:#ff9c4a;--section-faint:#ff9c4a20}
+#appScreen #simple .panel{border-color:#805533!important;border-top:2px solid #ff9c4a!important}
+#appScreen #simple .panel h2,#appScreen #simple .panel h3,
+#appScreen #simple .section-label{color:#ffb875!important}
+
+/* 01 — Tapeboard & Mapeamento: azul-ciano */
+#appScreen #converter{--section-accent:#36c8ef;--section-faint:#36c8ef20}
+#appScreen #converter .panel,#appScreen #converter .tb-workspace .panel{
+  border-color:#286b83!important;border-top:2px solid #36c8ef!important;
+  background:linear-gradient(150deg,#172a36,#13232e)!important;
+}
+#appScreen #converter .panel h2,#appScreen #converter .panel h3,
+#appScreen #converter .section-label,#appScreen #converter .tb-workspace h2,
+#appScreen #converter .tb-workspace h3{color:#79ddf5!important}
+#appScreen #converter .strip,#appScreen #converter .notice{
+  border-left-color:#36c8ef!important;background:#102d3a!important;color:#d4f5fc!important;
+}
+#appScreen #converter input:focus,#appScreen #converter select:focus,
+#appScreen #converter textarea:focus{border-color:#36c8ef!important;box-shadow:0 0 0 3px #36c8ef24!important}
+#appScreen #converter .btn.primary,#appScreen #converter #projectSave,
+#appScreen #converter #addNote{background:#167c9c!important;border-color:#5bdafa!important;color:#f4fcff!important;box-shadow:0 0 12px #36c8ef25!important}
+#appScreen #converter .btn.soft{border-color:#347e95!important;color:#c9f4ff!important;background:#193746!important}
+#appScreen #converter .chip,#appScreen #converter .chip.blue{border-color:#36c8ef!important;color:#a9edfc!important;background:#153746!important}
+#appScreen #converter .kpi strong,#appScreen #converter .stat b{color:#8be6fa!important}
+
+/* 02 — Relatório Tapeboard: violeta */
+#appScreen #tapeboard{--section-accent:#b58aff;--section-faint:#b58aff20}
+#appScreen #tapeboard .panel{border-color:#69518e!important;border-top:2px solid #b58aff!important;background:linear-gradient(150deg,#29233a,#211e30)!important}
+#appScreen #tapeboard .panel h2,#appScreen #tapeboard .panel h3,
+#appScreen #tapeboard .section-label,#appScreen #tapeboard .cardhead h2{color:#d0b5ff!important}
+#appScreen #tapeboard .strip,#appScreen #tapeboard .notice{border-left-color:#b58aff!important;background:#302744!important;color:#eee4ff!important}
+#appScreen #tapeboard input:focus,#appScreen #tapeboard select:focus,
+#appScreen #tapeboard textarea:focus{border-color:#b58aff!important;box-shadow:0 0 0 3px #b58aff25!important}
+#appScreen #tapeboard .btn.primary,#appScreen #tapeboard #saveReport{background:#7250a7!important;border-color:#c4a6ff!important;color:#fff!important;box-shadow:0 0 12px #b58aff25!important}
+#appScreen #tapeboard .btn.soft{background:#352b49!important;border-color:#8064aa!important;color:#eadfff!important}
+#appScreen #tapeboard .chip,#appScreen #tapeboard .chip.blue{background:#342747!important;border-color:#a987e3!important;color:#e0ccff!important}
+#appScreen #tapeboard .kpi strong,#appScreen #tapeboard .stat b{color:#d1b8ff!important}
+
+/* 03 — Biblioteca Técnica: dourado */
+#appScreen #library{--section-accent:#d8b45e;--section-faint:#d8b45e20}
+#appScreen #library .panel{border-color:#79683e!important;border-top:2px solid #d8b45e!important;background:linear-gradient(150deg,#29271f,#222119)!important}
+#appScreen #library .panel h2,#appScreen #library .panel h3,
+#appScreen #library .section-label{color:#f0d28a!important}
+#appScreen #library .strip,#appScreen #library .notice{border-left-color:#d8b45e!important;background:#35301f!important;color:#f5e9c8!important}
+#appScreen #library input:focus,#appScreen #library select:focus,
+#appScreen #library textarea:focus{border-color:#d8b45e!important;box-shadow:0 0 0 3px #d8b45e25!important}
+#appScreen #library .btn.primary{background:#8d7132!important;border-color:#e4c675!important;color:#fff9e8!important}
+#appScreen #library .btn.soft{background:#393322!important;border-color:#9d8248!important;color:#f4e5b8!important}
+#appScreen #library .chip,#appScreen #library .chip.blue{background:#3a321f!important;border-color:#c6a34f!important;color:#f4df9e!important}
 </style>
 </head>
 <body>
@@ -1518,7 +1597,6 @@ body{background:#111317!important;color:#edf0f2;font-family:var(--font)!importan
 <div class="two"><div class="field"><label for="manualStatus">Classificação</label><select id="manualStatus"><option value="Informativo">Informativo</option><option value="Conforme">Conforme</option><option value="Não conforme">Não conforme</option><option value="Pendente de validação">Pendente de validação</option></select></div><div class="field"><label for="manualEvidence">Evidência / Referência (opcional)</label><input id="manualEvidence" placeholder="Ex.: foto 02 / BOM revisão B"/></div></div>
 <div class="actions"><button class="btn primary" id="addNote">Adicionar observação</button><button class="btn soft" id="clearNote">Limpar campos</button></div><p class="message" id="manualMessage"></p>
 </article>
-<article class="panel"><div class="cardhead"><h2>Lista de observações manuais</h2><span class="chip" id="manualCount">0 registros</span></div><div class="mini-list" id="manualList"></div></article>
 <article class="panel"><div class="cardhead"><h2>Validação e assinaturas</h2><span class="chip blue">Quantidade livre</span></div><p class="subline">Adicione quantos nomes e campos de assinatura forem necessários. O PDF cria um espaço de assinatura para cada pessoa.</p>
 <div class="two"><div class="field"><label for="sigName">Nome</label><input id="sigName" placeholder="Nome completo"/></div><div class="field"><label for="sigRole">Função / Setor</label><input id="sigRole" placeholder="Ex.: Qualidade / Engenharia"/></div></div>
 <div class="field"><label for="sigDate">Data de validação (opcional)</label><input id="sigDate" type="date"/></div><div class="actions"><button class="btn primary" id="addSignature">Adicionar assinatura</button></div><div class="mini-list" id="signatureList" style="margin-top:12px"></div>
@@ -1809,7 +1887,7 @@ function tbDeleteNote(id){const p=getActive();if(!p||!confirm('Excluir esta obse
 $('reportGateForm').addEventListener('submit',unlockReport);$('gateCancel').addEventListener('click',()=>$('reportGate').hidden=true);$('logout').addEventListener('click',goLogin);document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>setTab(btn.dataset.tab)));
 $('projectSelect').addEventListener('change',e=>selectProject(e.target.value));$('headerProjectSelect').addEventListener('change',e=>selectProject(e.target.value));$('tapeboardProjectSelect').addEventListener('change',e=>selectProject(e.target.value));$('reportProjectSelect').addEventListener('change',e=>{selectProject(e.target.value);$('exportMessage').textContent=e.target.value?'Projeto selecionado para prévia, PDF e Excel.':'Selecione um projeto para emitir o relatório.';});$('projectNew').addEventListener('click',()=>{selectProject('');$('projectName').focus();$('projectMessage').textContent='Informe o nome e clique em Salvar projeto.'});$('projectSave').addEventListener('click',()=>saveProject());$('projectDelete').addEventListener('click',()=>{const p=getActive();if(!p)return; if(!confirm('Excluir definitivamente o projeto '+p.name+' e todos os registros associados?'))return;projects=projects.filter(x=>x.id!==p.id);persist();selectProject('');notify('Projeto excluído.')});$('projectList').addEventListener('click',e=>{const b=e.target.closest('[data-project]');if(b)selectProject(b.dataset.project)});
 $('convertBtn').addEventListener('click',()=>{try{$('conversionError').textContent='';calcConversion()}catch(e){$('conversionError').textContent=e.message}});['capValue','capCode','capTolerance','conversionNote','componentName'].forEach(id=>$(id).addEventListener('input',refreshLiveConversion));$('capUnit').addEventListener('change',refreshLiveConversion);$('memorizeBtn').addEventListener('click',saveConversion);$('clearConvert').addEventListener('click',clearConversion);$('conversionHistory').addEventListener('click',e=>{const edit=e.target.closest('[data-edit-conv]'),del=e.target.closest('[data-del-conv]');if(edit)editConversion(edit.dataset.editConv);if(del){const p=getActive();if(confirm('Excluir esta conversão?')){p.conversions=p.conversions.filter(c=>c.id!==del.dataset.delConv);touch(p)}}});
-$('addNote').addEventListener('click',saveNote);$('clearNote').addEventListener('click',clearManual);$('manualList').addEventListener('click',e=>{const edit=e.target.closest('[data-edit-note]'),del=e.target.closest('[data-del-note]');const p=getActive();if(edit){const n=p?.notes.find(x=>x.id===edit.dataset.editNote);if(!n)return;editingNote=n.id;$('manualComponent').value=n.component||'';$('manualCategory').value=n.category||'Outro';$('manualStatus').value=n.status||'Informativo';$('manualText').value=n.text||'';$('manualEvidence').value=n.evidence||'';$('addNote').textContent='Atualizar observação';$('manualText').focus()}if(del&&confirm('Excluir esta observação?')){p.notes=p.notes.filter(x=>x.id!==del.dataset.delNote);touch(p)}});
+$('addNote').addEventListener('click',saveNote);$('clearNote').addEventListener('click',clearManual);
 
 $('tbProjectSelect').addEventListener('change',e=>selectProject(e.target.value));
 $('tbNew').addEventListener('click',()=>{selectProject('');$('tbStart').value=tbLocalDateTime(now());$('tbName').focus();$('tbProjectMessage').textContent='Preencha os dados e salve o novo projeto.'});
