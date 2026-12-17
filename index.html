@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#111318" name="theme-color"/>
 <meta content="noindex,nofollow" name="robots"/>
-<title>BCMS95 — Conversor de Capacitância e Relatório Tapeboard</title>
+<title>BCMS95 — Tapeboard & Mapeamento</title>
 <style>
 :root{color-scheme:dark;--bg:#090f15;--surface:#131d27;--surface2:#1a2834;--input:#0d1821;--line:#335363;--line2:#477286;--text:#edf7fa;--muted:#a6bfcb;--blue:#56c5fc;--ice:#a4ecff;--aqua:#5de1c5;--lime:#a5e8b4;--warning:#e3c874;--danger:#fa8a9c;--shadow:0 18px 42px #0007;--font:'Arial Nova',Arial,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 82% 4%,#21495a31,transparent 35%),linear-gradient(130deg,#080e14,#0e1720 60%,#090e15);font:14px var(--font);color:var(--text)}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}h1,h2,h3,p{margin-top:0}a{color:var(--ice)}[hidden]{display:none!important}
@@ -1292,6 +1292,25 @@ body{background:#111317!important;color:#edf0f2;font-family:var(--font)!importan
 }
 
 </style>
+
+<style>
+#converter .lab-guide,#converter .converter-workspace{display:none!important}
+.tb-workspace{display:grid;grid-template-columns:1fr;gap:16px;margin-top:18px}
+.tb-workspace .panel{background:linear-gradient(145deg,#142330,#101a24);border:1px solid #355568;border-radius:14px;padding:18px;box-shadow:0 12px 28px #0004}
+.tb-workspace .subline{color:#a6bfcb;line-height:1.5;font-size:12px}
+.tb-workspace small.subline{display:block;margin-top:6px}
+.tb-workspace .strip{margin:10px 0 16px;padding:12px;border-radius:9px;background:#0b1822;border:1px solid #31566a;color:#b9e4f0}
+.tb-workspace .mini-item{border:1px solid #345366;background:#0d1922;border-radius:10px;padding:13px;margin:9px 0}
+#tapeboard .columns>.stack:first-child>article:first-child{display:none}
+#tapeboard .report-project-picker{display:none}
+#tapeboard .cardhead h2{letter-spacing:.01em}
+#tbNotesList .tb-meta{font-size:11px;color:#a6bfcb;margin:5px 0}
+#tbNotesList .tb-content{white-space:pre-wrap;line-height:1.5}
+#tbNotesList .tb-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 14px;font-size:12px;color:#d8eaf0}
+#tbNotesList .tb-fields span{color:#91adba}
+@media(min-width:900px){.tb-workspace{grid-template-columns:1fr 1fr}.tb-project-card{grid-column:1/-1}.tb-workspace>.panel:last-child{grid-column:1/-1}}
+@media(max-width:650px){#tbNotesList .tb-fields{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <main hidden="" id="appScreen">
@@ -1318,12 +1337,12 @@ body{background:#111317!important;color:#edf0f2;font-family:var(--font)!importan
 <label for="labModuleSelect">Área de trabalho</label>
 <select aria-label="Selecionar área do sistema" id="labModuleSelect">
 <option value="simple">00 · Consulta Simples de Capacitância</option>
-<option value="converter">01 · Conversão por Projeto — protegido</option>
+<option value="converter">01 · Tapeboard & Mapeamento — protegido</option>
 <option value="tapeboard">02 · Relatório Tapeboard — protegido</option>
 <option value="library">03 · Biblioteca Técnica — consulta liberada</option></select>
 </div>
 <p class="lab-module-helper" id="labModuleHelper">Conversão rápida, sem projeto e sem salvar dados.</p>
-<div aria-hidden="true" class="lab-legacy-nav"><button data-tab="simple" type="button">00 · Consulta Simples</button><button class="active" data-tab="converter" type="button">01 · Conversor de Capacitância</button><button class="locked" data-tab="tapeboard" id="reportTabBtn" type="button">02 · Relatório Tapeboard <span id="tabLock">protegido</span></button></div>
+<div aria-hidden="true" class="lab-legacy-nav"><button data-tab="simple" type="button">00 · Consulta Simples</button><button class="active" data-tab="converter" type="button">01 · Tapeboard & Mapeamento</button><button class="locked" data-tab="tapeboard" id="reportTabBtn" type="button">02 · Relatório Tapeboard <span id="tabLock">protegido</span></button></div>
 </nav>
 <div class="maincontent">
 <section id="simple">
@@ -1358,8 +1377,55 @@ body{background:#111317!important;color:#edf0f2;font-family:var(--font)!importan
 </article>
 </section>
 <section class="active" id="converter">
-<div class="module-project-panel"><div class="module-project-title"><i></i> PROJETO · CONVERSÃO E HISTÓRICO</div><div class="lab-project-chip"><label class="header-project-label" for="headerProjectSelect">Projeto da conversão</label><select aria-label="Selecionar projeto para conversão e registros" class="project-context-select" id="headerProjectSelect"><option value="">Selecione um projeto</option></select></div></div>
-<div aria-label="Orientações do conversor de capacitância" class="lab-guide">
+<div class="module-project-panel"><div class="module-project-title"><i></i> PROJETO · TAPEBOARD & MAPEAMENTO</div><div class="lab-project-chip"><label class="header-project-label" for="headerProjectSelect">Projeto do Tapeboard</label><select aria-label="Selecionar projeto para conversão e registros" class="project-context-select" id="headerProjectSelect"><option value="">Selecione um projeto</option></select></div></div>
+ <div class="tb-workspace">
+  <div class="panel tb-project-card">
+   <div class="cardhead"><h2>Identificação do projeto</h2><span class="chip blue" id="tbProjectState">NOVO PROJETO</span></div>
+   <div class="field"><label for="tbProjectSelect">Projeto salvo no Neon</label><select id="tbProjectSelect"><option value="">Nenhum projeto selecionado — criar novo</option></select></div>
+   <div class="strip" id="tbProjectLegend">NOVO PROJETO · Preencha os dados abaixo para cadastrar um projeto.</div>
+   <div class="two">
+    <div class="field"><label for="tbName">Nome do Projeto</label><input id="tbName" placeholder="Ex.: S915 — Tapeboard"/></div>
+    <div class="field"><label for="tbPN">Part Number / Código</label><input id="tbPN" placeholder="Código ou part number da placa"/></div>
+   </div>
+   <div class="two">
+    <div class="field"><label for="tbDocument">NF / OP / PO do projeto</label><input id="tbDocument" placeholder="Informe a NF, OP ou PO relacionada"/></div>
+    <div class="field"><label for="tbPeople">Envolvidos na Tape</label><input id="tbPeople" placeholder="Nomes dos envolvidos"/></div>
+   </div>
+   <div class="field"><label for="tbStart">Data e hora de início</label><input id="tbStart" type="datetime-local"/></div>
+   <div class="actions">
+    <button class="btn" id="tbNew" type="button">Novo projeto</button>
+    <button class="btn primary" id="tbSave" type="button">Salvar projeto</button>
+    <button class="btn danger" id="tbDelete" type="button">Excluir projeto</button>
+   </div>
+   <p class="message" id="tbProjectMessage" role="status"></p>
+  </div>
+  <div class="panel">
+   <div class="cardhead"><h2>Observações específicas</h2><span class="chip blue">Registros por componente</span></div>
+   <p class="subline">Cada registro é numerado automaticamente no relatório. Campos não preenchidos serão identificados como “Não informado”.</p>
+   <div class="two">
+    <div class="field"><label for="tbPhase">Fase</label><select id="tbPhase"><option value="">Selecione</option><option>Top</option><option>Bottom</option><option>Fase 1</option><option>Fase 2</option><option>1ª fase</option><option>2ª fase</option><option>PTH</option></select></div>
+    <div class="field"><label for="tbItem">Descrição do item</label><input id="tbItem" placeholder="Tipo, valor e tamanho, se houver"/><small class="subline">Informe objetivamente o tipo do componente, seu valor e dimensão quando aplicável. Ex.: resistor 10 kΩ, 0603.</small></div>
+   </div>
+   <div class="two">
+    <div class="field"><label for="tbItemPN">Part Number / Código do item</label><input id="tbItemPN" placeholder="Código do componente"/></div>
+    <div class="field"><label for="tbPosition">Posição mecânica</label><input id="tbPosition" placeholder="Ex.: R105, C22, U3"/></div>
+   </div>
+   <div class="field"><label for="tbFailure">Falha / Característica observada</label><textarea id="tbFailure" placeholder="Descreva objetivamente a condição observada."></textarea></div>
+   <div class="actions"><button class="btn primary" id="tbAddSpecific" type="button">Inserir observação</button><button class="btn soft" id="tbClearSpecific" type="button">Limpar campos</button></div>
+   <p class="message" id="tbSpecificMessage" role="status"></p>
+  </div>
+  <div class="panel">
+   <div class="cardhead"><h2>Observações gerais</h2><span class="chip">Sem vínculo obrigatório com componente</span></div>
+   <div class="field"><label for="tbGeneral">Observação geral</label><textarea id="tbGeneral" placeholder="Ex.: Foram identificados componentes com coloração diferente ou pontos de solda fria na placa."></textarea></div>
+   <div class="actions"><button class="btn primary" id="tbAddGeneral" type="button">Adicionar observação geral</button></div>
+   <p class="message" id="tbGeneralMessage" role="status"></p>
+  </div>
+  <div class="panel">
+   <div class="cardhead"><h2>Registros do projeto</h2><span class="chip" id="tbNoteCount">0 observações</span></div>
+   <div id="tbNotesList" class="mini-list"></div>
+  </div>
+ </div>
+ <div aria-label="Orientações do conversor de capacitância" class="lab-guide">
 <div class="lab-guide-title">Ajuda e exemplos — Conversor</div>
 <div class="lab-guides">
 <details><summary><span class="num">01</span>Para que serve?</summary><div class="guide-body">
@@ -1459,7 +1525,8 @@ body{background:#111317!important;color:#edf0f2;font-family:var(--font)!importan
 </article>
 </div>
 <div class="stack">
-<article class="panel"><div class="cardhead"><h2>Prévia do relatório</h2><span class="chip blue">A4 · PDF / Excel</span></div><div class="report-project-picker project-context-picker"><label for="reportProjectSelect">Projeto para emissão do relatório</label><select aria-label="Selecione o projeto para prévia, PDF e Excel" class="project-context-select" id="reportProjectSelect"><option value="">Selecione um projeto salvo no Neon</option></select><p class="report-picker-help">A prévia, o PDF e o Excel utilizarão os registros do projeto selecionado.</p></div><div class="proof" id="reportPreview"></div><div class="divider"></div><div class="actions"><button class="btn pdf" id="printPdf">Gerar PDF</button><button class="btn excel" id="exportExcel">Exportar Excel (.xlsx)</button><button class="btn soft" id="saveReport">Salvar projeto</button></div><p class="message" id="exportMessage"></p></article>
+<article class="panel"><div class="cardhead"><h2>Prévia do relatório</h2><span class="chip blue">A4 · PDF / Excel</span></div><div class="report-project-picker project-context-picker"><label for="reportProjectSelect">Projeto para emissão do relatório</label><select aria-label="Selecione o projeto para prévia, PDF e Excel" class="project-context-select" id="reportProjectSelect"><option value="">Selecione um projeto salvo no Neon</option></select><p class="report-picker-help">A prévia, o PDF e o Excel utilizarão os registros do projeto selecionado.</p></div><div class="proof" id="reportPreview"></div><div class="divider"></div><div class="actions"><button class="btn" id="previewReport" type="button">Visualizar prévia</button>
+     <button class="btn pdf" id="printPdf">Gerar PDF</button><button class="btn excel" id="exportExcel">Exportar Excel (.xlsx)</button><button class="btn soft" id="saveReport">Salvar projeto</button></div><p class="message" id="exportMessage"></p></article>
 <article class="panel"><h3>Critérios de apresentação</h3><p class="subline">Documento técnico em formato A4 vertical, com identificação do projeto, tabela de conversões, observações manuais, síntese do registro e campos de validação.</p><div class="notice">Referências de apresentação: ABNT NBR 14724:2024 para organização visual, margens e tipografia. A norma trata da apresentação de trabalhos acadêmicos, não estabelece critérios técnicos para inspeção de Tapeboard.</div></article>
 </div>
 </div>
@@ -1511,7 +1578,7 @@ function formatNumber(n,digits=9){if(!Number.isFinite(n))return '—';if(n===0)r
 function capCode(code){const raw=String(code||'').trim().toUpperCase();if(!raw)return null;let pf=null;if(/^\d{3}$/.test(raw))pf=Number(raw.slice(0,2))*10**Number(raw[2]);else if(/^\d{4}$/.test(raw))pf=Number(raw.slice(0,3))*10**Number(raw[3]);else if(/^\d{1,2}R\d{1,2}$/.test(raw))pf=Number(raw.replace('R','.'));if(pf===null||!Number.isFinite(pf)||pf<0)return null;return pf}
 function capValues(farad){return Object.fromEntries(Object.entries(UNITS).map(([unit,scale])=>{const n=farad/scale;return[unit,n&&Number.isFinite(n)?Number(n.toPrecision(12)):n]}))}
 function getActive(){return projects.find(p=>p.id===activeId)||null}
-function normalizeProject(p){return{id:String(p.id||uid()),name:String(p.name||'Projeto sem nome'),pn:String(p.pn||''),document:String(p.document||''),owner:String(p.owner||''),created:p.created||now(),updated:p.updated||now(),conversions:Array.isArray(p.conversions)?p.conversions:[],notes:Array.isArray(p.notes)?p.notes:[],signatures:Array.isArray(p.signatures)?p.signatures:[]}}
+function normalizeProject(p){return{id:String(p.id||uid()),name:String(p.name||'Projeto sem nome'),pn:String(p.pn||''),document:String(p.document||''),owner:String(p.owner||''),people:String(p.people||p.owner||''),startAt:p.startAt||p.created||now(),created:p.created||now(),updated:p.updated||now(),conversions:Array.isArray(p.conversions)?p.conversions:[],notes:Array.isArray(p.notes)?p.notes:[],signatures:Array.isArray(p.signatures)?p.signatures:[]}}
 // Banco remoto com controle de revisão: sem salvamento silencioso no dispositivo.
 let serverRevision=0, syncTail=Promise.resolve(), syncBlocked=false, ready=false;
 async function api(url,opts={}){
@@ -1620,7 +1687,7 @@ function setTab(name){
  document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
  document.querySelectorAll('.maincontent>section').forEach(s=>s.classList.toggle('active',s.id===name));
  if($('labModuleSelect')){$('labModuleSelect').value=name;$('labModuleSelector').dataset.mode=name;
- $('labModuleHelper').textContent=name==='simple'?'Conversão rápida, sem projeto e sem salvar dados.':name==='converter'?'Área protegida · Conversões e histórico vinculados ao projeto.':name==='tapeboard'?'Área protegida · Observações, assinaturas e relatórios.':'Consulta liberada · Biblioteca Técnica de PDFs armazenados no Neon.'}
+ $('labModuleHelper').textContent=name==='simple'?'Conversão rápida, sem projeto e sem salvar dados.':name==='converter'?'Área protegida · Tapeboard, mapeamento e observações vinculadas ao projeto.':name==='tapeboard'?'Área protegida · Relatório Tapeboard PDF/Excel, validação e assinaturas.':'Consulta liberada · Biblioteca Técnica de PDFs armazenados no Neon.'}
 }
 
 async function goLogin(){
@@ -1654,11 +1721,105 @@ function reportSheets(p){const overview=[['BCMS95 LAB — RELATÓRIO DE TAPEBOAR
 function exportXlsx(){const p=getActive();if(!p)return notify('Selecione um projeto antes de exportar.');downloadBlob(excelWorkbook(reportSheets(p)),'BCMS95_Tapeboard_'+safeFile(p.name)+'.xlsx');$('exportMessage').textContent='Excel (.xlsx) gerado com quatro planilhas.'}
 function safeFile(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9_-]+/gi,'_').slice(0,70)||'projeto'}
 function printReport(){const p=getActive();if(!p)return notify('Selecione um projeto antes de gerar o PDF.');const win=window.open('','_blank');if(!win)return notify('Permita pop-ups para imprimir ou salvar o PDF.');const linesConv=p.conversions.map((c,i)=>`<tr><td>${i+1}</td><td>${esc(c.component||'—')}</td><td>${esc(c.origin||'—')}${c.tolerance===null||c.tolerance===undefined?'':' · ±'+esc(formatNumber(c.tolerance))+'%'}</td><td>${esc(formatNumber(c.values?.uF??c.farad*1e6))}</td><td>${esc(formatNumber(c.values?.nF??c.farad*1e9))}</td><td>${esc(formatNumber(c.values?.pF??c.farad*1e12))}</td><td>${esc(c.note||'—')}</td></tr>`).join('');const linesNotes=p.notes.map((n,i)=>`<tr><td>${i+1}</td><td>${esc(n.component||'—')}</td><td>${esc(n.category||'—')}</td><td>${esc(n.status||'—')}</td><td>${esc(n.text||'—')}</td><td>${esc(n.evidence||'—')}</td></tr>`).join('');const sign=p.signatures.map(q=>`<div class="signature"><div class="signline"></div><b>${esc(q.name||'—')}</b><span>${esc(q.role||'Função não informada')}</span><span>Data: ${q.date?esc(q.date.split('-').reverse().join('/')):'____/____/________'}</span></div>`).join('');const html=`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Relatório de Tapeboard — ${esc(p.name)}</title><style>@page{size:A4 portrait;margin:30mm 20mm 20mm 30mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font:10pt 'Arial Nova',Arial,sans-serif;color:#27323a;margin:0;background:white;line-height:1.38}h1{text-align:center;color:#214b5e;font-size:15pt;margin:0 0 7mm;text-transform:uppercase;border-bottom:2px solid #4a8094;padding-bottom:4mm}h2{font-size:11pt;color:#25506a;margin:7mm 0 2mm;border-bottom:1px solid #9fbdc8;padding-bottom:2mm}p{margin:2mm 0}.meta{display:grid;grid-template-columns:1fr 1fr;gap:2mm 4mm;padding:3mm;border:1px solid #b9ccd4;background:#f6fafb;font-size:9pt}.meta b{color:#224c5d}table{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:3mm;font-size:8pt}th{background:#e9f3f7;color:#234757;text-align:left;border:1px solid #aebfc9;padding:2mm 1.5mm}td{border:1px solid #b9c7ce;padding:2mm 1.5mm;vertical-align:top;overflow-wrap:anywhere;white-space:pre-wrap}tr{break-inside:avoid;page-break-inside:avoid}thead{display:table-header-group}.note{font-size:8.3pt;color:#455963;margin-top:5mm;padding:3mm;border-left:2px solid #5b899b;background:#f7fafc}.stats{display:flex;gap:6mm;justify-content:space-between;margin:5mm 0;font-size:9pt}.stats span{border:1px solid #bdd3db;background:#f5fafc;padding:3mm;flex:1}.signatures{display:grid;grid-template-columns:1fr 1fr;gap:8mm 10mm;margin-top:9mm}.signature{font-size:8pt;text-align:center;break-inside:avoid;display:flex;flex-direction:column;gap:1mm}.signline{border-top:1px solid #3c505e;margin-top:12mm}.signature b{font-size:9pt}.foot{border-top:1px solid #bccfd8;margin-top:9mm;padding-top:3mm;font-size:8pt;color:#58717f}.screen-btn{background:#255b78;color:white;padding:10px 15px;border:0;border-radius:7px;cursor:pointer;margin-bottom:15px}@media print{.screen-btn{display:none}}@media screen{body{padding:22px;max-width:900px;margin:auto}}</style></head><body><button class="screen-btn" onclick="window.print()">Imprimir / Salvar PDF</button><h1>Relatório de Tapeboard — ${esc(p.name)}</h1><div class="meta"><div><b>Projeto:</b> ${esc(p.name)}</div><div><b>Part Number:</b> ${esc(p.pn||'Não informado')}</div><div><b>Documento:</b> ${esc(p.document||'Não informado')}</div><div><b>Responsável:</b> ${esc(p.owner||'Não informado')}</div><div><b>Emissão:</b> ${datebr(now())}</div><div><b>Sistema:</b> BCMS95 LAB</div></div><div class="stats"><span><b>Conversões:</b> ${p.conversions.length}</span><span><b>Observações:</b> ${p.notes.length}</span><span><b>Não conformes:</b> ${p.notes.filter(n=>n.status==='Não conforme').length}</span></div><h2>1. Conversões de capacitância</h2><table><thead><tr><th style="width:6%">Nº</th><th style="width:16%">Componente</th><th style="width:15%">Original</th><th style="width:9%">µF</th><th style="width:9%">nF</th><th style="width:9%">pF</th><th>Observação</th></tr></thead><tbody>${linesConv||'<tr><td colspan="7">Nenhuma conversão registrada.</td></tr>'}</tbody></table><h2>2. Observações de inspeção e Tapeboard</h2><table><thead><tr><th style="width:6%">Nº</th><th style="width:15%">Componente</th><th style="width:19%">Categoria</th><th style="width:14%">Status</th><th>Descrição</th><th style="width:17%">Evidência</th></tr></thead><tbody>${linesNotes||'<tr><td colspan="6">Nenhuma observação manual registrada.</td></tr>'}</tbody></table><h2>3. Validação e assinaturas</h2><div class="signatures">${sign||'<div class="signature"><div class="signline"></div><b>Responsável pela validação</b><span>Nome e data</span></div>'}</div><p class="note"><b>Sistema BCMS95 — desenvolvimento original e autoria de Brenda C. Muniz.</b> Documento gerado pelo BCMS95 LAB, com apresentação visual referenciada na ABNT NBR 14724:2024. As conversões de capacitância são operações matemáticas. A definição, a aplicação e a validação dos critérios técnicos de inspeção, bem como a classificação das ocorrências, são de responsabilidade do autor ou responsável técnico pelo projeto, não constituindo decisões automáticas do sistema.</p><div class="foot">BCMS95 LAB · Conversão de capacitância · Relatório técnico de Tapeboard · ${datebr(now())}</div><script>window.onload=()=>setTimeout(()=>window.print(),450)<\/script></body></html>`;win.document.open();win.document.write(html);win.document.close();$('exportMessage').textContent='Janela de impressão aberta. Selecione “Salvar como PDF”.'}
+
+/* Módulo Tapeboard & Mapeamento: observações específicas e gerais vinculadas ao projeto. */
+function tbLocalDateTime(value){if(!value)return '';const d=new Date(value);if(Number.isNaN(d.getTime()))return '';const z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`}
+function tbNo(value){return String(value||'').trim()||'Não informado'}
+function tbClearSpecific(){['tbPhase','tbItem','tbItemPN','tbPosition','tbFailure'].forEach(id=>$(id).value='');$('tbSpecificMessage').textContent=''}
+function tbClearGeneral(){$('tbGeneral').value='';$('tbGeneralMessage').textContent='';$('tbAddGeneral').textContent='Adicionar observação geral'}
+function tbSetForm(p){
+ $('tbName').value=p?.name||'';$('tbPN').value=p?.pn||'';$('tbDocument').value=p?.document||'';
+ $('tbPeople').value=p?.people||p?.owner||'';$('tbStart').value=tbLocalDateTime(p?.startAt||p?.created);
+ $('tbProjectState').textContent=p?'PROJETO SALVO':'NOVO PROJETO';
+ $('tbProjectLegend').textContent=p?`DETALHES DO PROJETO ${p.name} · SALVO EM ${datetime(p.created)}`:'NOVO PROJETO · Preencha os dados abaixo para cadastrar um projeto.';
+ $('tbProjectSelect').value=p?.id||'';
+}
+function tbDrawNotes(){
+ const p=getActive(),root=$('tbNotesList');if(!root)return;
+ const notes=(p?.notes||[]).slice().sort((a,b)=>new Date(a.created||a.updated||0)-new Date(b.created||b.updated||0));
+ $('tbNoteCount').textContent=notes.length+' observação(ões)';
+ if(!p){root.innerHTML='<div class="empty">Selecione ou crie um projeto para registrar observações.</div>';return}
+ if(!notes.length){root.innerHTML='<div class="empty">Nenhuma observação registrada neste projeto.</div>';return}
+ root.innerHTML=notes.map((n,i)=>{const specific=n.kind!=='general';return `<div class="mini-item"><div class="cardhead"><strong>${String(i+1).padStart(2,'0')} · ${specific?'Observação específica':'Observação geral'}</strong><span class="chip">${esc(datetime(n.created||n.updated))}</span></div>${specific?`<div class="tb-fields"><div><span>Fase:</span> ${esc(tbNo(n.phase))}</div><div><span>Descrição do item:</span> ${esc(tbNo(n.itemDescription||n.component))}</div><div><span>Part Number / Código:</span> ${esc(tbNo(n.itemPN))}</div><div><span>Posição mecânica:</span> ${esc(tbNo(n.position))}</div></div><p class="tb-content"><b>Falha / Característica:</b> ${esc(tbNo(n.failure||n.text))}</p>`:`<p class="tb-content">${esc(tbNo(n.text))}</p>`}<div class="actions"><button class="btn small soft" data-tb-edit="${esc(n.id)}">Editar</button><button class="btn small danger" data-tb-delete="${esc(n.id)}">Excluir</button></div></div>`}).join('');
+}
+function drawAll(){
+ const p=getActive();drawProjects();$('heroProject').textContent=p?'Projeto: '+p.name:'Nenhum projeto selecionado';
+ $('projectTag').textContent=p?'PROJETO ATIVO':'NOVO PROJETO';$('projectlessHint').hidden=true;
+ $('kpiConversions').textContent='—';$('kpiNotes').textContent=p?.notes.length||0;$('kpiSignatures').textContent=p?.signatures.length||0;
+ drawHistory();drawManual();drawSignatures();drawReport();tbSetForm(p);tbDrawNotes();
+ const sel=$('tbProjectSelect');if(sel){sel.innerHTML='<option value="">Nenhum projeto selecionado — criar novo</option>'+projects.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');sel.value=activeId||''}
+}
+function selectProject(id){activeId=id;editingNote='';const p=getActive();tbSetForm(p);tbClearSpecific();tbClearGeneral();drawAll()}
+function saveProject(){
+ const name=$('tbName').value.trim();if(!name){$('tbProjectMessage').textContent='Informe o nome do projeto.';return null}
+ let p=getActive();if(!p){p=normalizeProject({id:uid(),name,created:now(),conversions:[],notes:[],signatures:[]});projects.unshift(p);activeId=p.id}
+ p.name=name;p.pn=$('tbPN').value.trim();p.document=$('tbDocument').value.trim();p.people=$('tbPeople').value.trim();p.owner=p.people;
+ p.startAt=$('tbStart').value?new Date($('tbStart').value).toISOString():(p.startAt||p.created||now());p.updated=now();
+ persist();$('tbProjectMessage').textContent='Projeto salvo no Neon. Aguarde a sincronização.';drawAll();notify('Dados do projeto atualizados.');return p
+}
+function saveNote(){
+ const p=getActive();if(!p){$('tbSpecificMessage').textContent='Selecione ou salve um projeto antes de inserir observações.';return}
+ const phase=$('tbPhase').value,itemDescription=$('tbItem').value.trim(),itemPN=$('tbItemPN').value.trim(),position=$('tbPosition').value.trim(),failure=$('tbFailure').value.trim();
+ if(![phase,itemDescription,itemPN,position,failure].some(Boolean)){$('tbSpecificMessage').textContent='Preencha ao menos um campo da observação específica.';return}
+ const item={id:editingNote||uid(),kind:'specific',phase,itemDescription,itemPN,position,failure,component:itemDescription,category:'Observação específica',status:'Informativo',text:failure,evidence:'',updated:now()};
+ if(editingNote){const i=p.notes.findIndex(n=>n.id===editingNote);if(i>=0)p.notes[i]={...p.notes[i],...item}}
+ else p.notes.push({...item,created:now()});
+ editingNote='';persist();tbClearSpecific();drawAll();notify('Observação específica adicionada.');
+}
+function tbAddGeneral(){
+ const p=getActive(),text=$('tbGeneral').value.trim();if(!p){$('tbGeneralMessage').textContent='Selecione ou salve um projeto antes de inserir observações.';return}
+ if(!text){$('tbGeneralMessage').textContent='Digite a observação geral.';return}
+ if(editingNote){const n=p.notes.find(x=>x.id===editingNote);if(n){n.text=text;n.updated=now()}editingNote='';}
+ else p.notes.push({id:uid(),kind:'general',text,category:'Observação geral',status:'Informativo',created:now(),updated:now()});
+ persist();tbClearGeneral();$('tbAddGeneral').textContent='Adicionar observação geral';drawAll();notify('Observação geral salva.');
+}
+function drawManual(){const p=getActive();const el=$('manualList');if(el)el.innerHTML='';if($('manualCount'))$('manualCount').textContent=(p?.notes.length||0)+' registro(s)';tbDrawNotes()}
+function drawReport(){
+ const p=getActive(),e=$('reportPreview');if(!p){e.innerHTML='<div class="empty">Selecione um projeto salvo no Neon para visualizar o relatório.</div>';$('reportProjectInfo').textContent='Nenhum projeto selecionado.';return}
+ const notes=(p.notes||[]).slice().sort((a,b)=>new Date(a.created||a.updated||0)-new Date(b.created||b.updated||0));
+ $('reportProjectInfo').innerHTML=`<b>${esc(p.name)}</b> · PN ${esc(p.pn||'Não informado')} · NF/OP/PO ${esc(p.document||'Não informado')}`;
+ e.innerHTML=`<div class="line"><strong>RELATÓRIO TAPEBOARD — ${esc(p.name)}</strong><p>Part Number: ${esc(tbNo(p.pn))} · NF / OP / PO: ${esc(tbNo(p.document))}</p><p>Envolvidos na Tape: ${esc(tbNo(p.people||p.owner))}</p><p>Início: ${esc(datetime(p.startAt||p.created))} · Projeto salvo: ${esc(datetime(p.created))}</p></div><div class="line"><strong>${notes.length} observação(ões)</strong></div>${notes.map((n,i)=>`<div class="line"><b>${String(i+1).padStart(2,'0')} · ${n.kind==='general'?'Observação geral':'Observação específica'}</b><p>${n.kind==='general'?esc(tbNo(n.text)):`Fase: ${esc(tbNo(n.phase))} · Item: ${esc(tbNo(n.itemDescription||n.component))}<br>Part Number: ${esc(tbNo(n.itemPN))} · Posição mecânica: ${esc(tbNo(n.position))}<br>Falha / característica: ${esc(tbNo(n.failure||n.text))}`}</p><small>Registrada em: ${esc(datetime(n.created||n.updated))}</small></div>`).join('')}<div class="line"><strong>${p.signatures.length} assinatura(s)</strong> prevista(s) para validação.</div><div class="notice">Campos não preenchidos são identificados como “Não informado”.</div>`;
+}
+function reportSheets(p){
+ const notes=(p.notes||[]).slice().sort((a,b)=>new Date(a.created||a.updated||0)-new Date(b.created||b.updated||0));
+ const overview=[['RELATÓRIO TAPEBOARD'],['Projeto',p.name],['Part Number / Código',p.pn],['NF / OP / PO',p.document],['Envolvidos na Tape',p.people||p.owner],['Início',datetime(p.startAt||p.created)],['Projeto salvo em',datetime(p.created)],['Total de observações',notes.length]];
+ const obs=[['Nº','Tipo','Fase','Descrição do item','Part Number / Código','Posição mecânica','Falha / Característica observada','Observação geral','Data e hora']];
+ notes.forEach((n,i)=>obs.push([i+1,n.kind==='general'?'Geral':'Específica',tbNo(n.phase),tbNo(n.itemDescription||n.component),tbNo(n.itemPN),tbNo(n.position),tbNo(n.failure),n.kind==='general'?tbNo(n.text):'Não informado',datetime(n.created||n.updated)]));
+ const signatures=[['Nº','Nome','Função / Setor','Data prevista','Assinatura'],...(p.signatures||[]).map((q,i)=>[i+1,q.name,q.role,q.date,''])];
+ return [{name:'Identificacao',rows:overview},{name:'Observacoes',rows:obs},{name:'Assinaturas',rows:signatures}]
+}
+function tbReportHTML(p){
+ const notes=(p.notes||[]).slice().sort((a,b)=>new Date(a.created||a.updated||0)-new Date(b.created||b.updated||0));
+ const rows=notes.map((n,i)=>`<tr><td>${i+1}</td><td>${n.kind==='general'?'Geral':'Específica'}</td><td>${esc(tbNo(n.phase))}</td><td>${esc(tbNo(n.itemDescription||n.component))}</td><td>${esc(tbNo(n.itemPN))}</td><td>${esc(tbNo(n.position))}</td><td>${esc(n.kind==='general'?tbNo(n.text):tbNo(n.failure||n.text))}</td><td>${esc(datetime(n.created||n.updated))}</td></tr>`).join('');
+ const sig=(p.signatures||[]).map(q=>`<div class="sig"><div></div><b>${esc(q.name)}</b><span>${esc(q.role||'Função não informada')}</span></div>`).join('');
+ return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Relatório Tapeboard - ${esc(p.name)}</title><style>@page{size:A4 portrait;margin:15mm}body{font:10pt Arial;color:#26343b;line-height:1.4}h1{font-size:16pt;text-align:center;border-bottom:2px solid #315b70;padding-bottom:10px}h2{font-size:12pt;margin-top:22px;color:#315b70}table{border-collapse:collapse;width:100%;font-size:8.5pt}th,td{border:1px solid #9aabb2;padding:6px;vertical-align:top}th{background:#eaf1f4}.meta{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:15px 0}.sig{display:inline-flex;flex-direction:column;width:30%;margin:30px 2% 0;text-align:center}.sig div{border-top:1px solid #333;margin-bottom:6px}.printbar{text-align:right;margin-bottom:15px}@media print{.printbar{display:none}}</style></head><body><div class="printbar"><button onclick="window.print()">Imprimir / Salvar em PDF</button></div><h1>Relatório Tapeboard</h1><div class="meta"><div><b>Projeto:</b> ${esc(p.name)}</div><div><b>Part Number:</b> ${esc(tbNo(p.pn))}</div><div><b>NF / OP / PO:</b> ${esc(tbNo(p.document))}</div><div><b>Envolvidos na Tape:</b> ${esc(tbNo(p.people||p.owner))}</div><div><b>Início:</b> ${esc(datetime(p.startAt||p.created))}</div><div><b>Projeto salvo:</b> ${esc(datetime(p.created))}</div></div><h2>Observações do Tapeboard</h2><table><thead><tr><th>Nº</th><th>Tipo</th><th>Fase</th><th>Descrição do item</th><th>Part Number / Código</th><th>Posição mecânica</th><th>Falha / Característica observada</th><th>Data e hora</th></tr></thead><tbody>${rows||'<tr><td colspan="8">Nenhuma observação registrada.</td></tr>'}</tbody></table><h2>Validação e assinaturas</h2>${sig||'<p>Não foram cadastrados signatários.</p>'}</body></html>`;
+}
+function previewReport(){const p=getActive();if(!p)return notify('Selecione um projeto salvo antes de visualizar.');const win=window.open('','_blank');if(!win)return notify('Permita pop-ups para visualizar a prévia.');win.document.open();win.document.write(tbReportHTML(p));win.document.close()}
+function printReport(){previewReport()}
+function exportXlsx(){const p=getActive();if(!p)return notify('Selecione um projeto antes de exportar.');downloadBlob(excelWorkbook(reportSheets(p)),'Tapeboard_'+safeFile(p.name)+'.xlsx');$('exportMessage').textContent='Excel (.xlsx) gerado com identificação, observações e assinaturas.'}
+function tbEditNote(id){
+ const p=getActive(),n=p?.notes.find(x=>x.id===id);if(!n)return;editingNote=n.id;
+ if(n.kind==='general'){$('tbGeneral').value=n.text||'';$('tbAddGeneral').textContent='Salvar edição';$('tbGeneral').focus();return}
+ $('tbPhase').value=n.phase||'';$('tbItem').value=n.itemDescription||n.component||'';$('tbItemPN').value=n.itemPN||'';$('tbPosition').value=n.position||'';$('tbFailure').value=n.failure||n.text||'';
+ $('tbAddSpecific').textContent='Salvar edição';$('tbFailure').focus();
+}
+function tbDeleteNote(id){const p=getActive();if(!p||!confirm('Excluir esta observação?'))return;p.notes=p.notes.filter(n=>n.id!==id);persist();drawAll();notify('Observação excluída.')}
+
 /* Eventos e inicialização. */
 $('reportGateForm').addEventListener('submit',unlockReport);$('gateCancel').addEventListener('click',()=>$('reportGate').hidden=true);$('logout').addEventListener('click',goLogin);document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>setTab(btn.dataset.tab)));
 $('projectSelect').addEventListener('change',e=>selectProject(e.target.value));$('headerProjectSelect').addEventListener('change',e=>selectProject(e.target.value));$('tapeboardProjectSelect').addEventListener('change',e=>selectProject(e.target.value));$('reportProjectSelect').addEventListener('change',e=>{selectProject(e.target.value);$('exportMessage').textContent=e.target.value?'Projeto selecionado para prévia, PDF e Excel.':'Selecione um projeto para emitir o relatório.';});$('projectNew').addEventListener('click',()=>{selectProject('');$('projectName').focus();$('projectMessage').textContent='Informe o nome e clique em Salvar projeto.'});$('projectSave').addEventListener('click',()=>saveProject());$('projectDelete').addEventListener('click',()=>{const p=getActive();if(!p)return; if(!confirm('Excluir definitivamente o projeto '+p.name+' e todos os registros associados?'))return;projects=projects.filter(x=>x.id!==p.id);persist();selectProject('');notify('Projeto excluído.')});$('projectList').addEventListener('click',e=>{const b=e.target.closest('[data-project]');if(b)selectProject(b.dataset.project)});
 $('convertBtn').addEventListener('click',()=>{try{$('conversionError').textContent='';calcConversion()}catch(e){$('conversionError').textContent=e.message}});['capValue','capCode','capTolerance','conversionNote','componentName'].forEach(id=>$(id).addEventListener('input',refreshLiveConversion));$('capUnit').addEventListener('change',refreshLiveConversion);$('memorizeBtn').addEventListener('click',saveConversion);$('clearConvert').addEventListener('click',clearConversion);$('conversionHistory').addEventListener('click',e=>{const edit=e.target.closest('[data-edit-conv]'),del=e.target.closest('[data-del-conv]');if(edit)editConversion(edit.dataset.editConv);if(del){const p=getActive();if(confirm('Excluir esta conversão?')){p.conversions=p.conversions.filter(c=>c.id!==del.dataset.delConv);touch(p)}}});
 $('addNote').addEventListener('click',saveNote);$('clearNote').addEventListener('click',clearManual);$('manualList').addEventListener('click',e=>{const edit=e.target.closest('[data-edit-note]'),del=e.target.closest('[data-del-note]');const p=getActive();if(edit){const n=p?.notes.find(x=>x.id===edit.dataset.editNote);if(!n)return;editingNote=n.id;$('manualComponent').value=n.component||'';$('manualCategory').value=n.category||'Outro';$('manualStatus').value=n.status||'Informativo';$('manualText').value=n.text||'';$('manualEvidence').value=n.evidence||'';$('addNote').textContent='Atualizar observação';$('manualText').focus()}if(del&&confirm('Excluir esta observação?')){p.notes=p.notes.filter(x=>x.id!==del.dataset.delNote);touch(p)}});
+
+$('tbProjectSelect').addEventListener('change',e=>selectProject(e.target.value));
+$('tbNew').addEventListener('click',()=>{selectProject('');$('tbStart').value=tbLocalDateTime(now());$('tbName').focus();$('tbProjectMessage').textContent='Preencha os dados e salve o novo projeto.'});
+$('tbSave').addEventListener('click',saveProject);
+$('tbDelete').addEventListener('click',()=>{const p=getActive();if(!p)return notify('Selecione um projeto salvo.');if(!confirm('Excluir o projeto '+p.name+' e todos os registros associados?'))return;projects=projects.filter(x=>x.id!==p.id);persist();selectProject('');notify('Projeto excluído.')});
+$('tbAddSpecific').addEventListener('click',()=>{saveNote();$('tbAddSpecific').textContent='Inserir observação'});
+$('tbClearSpecific').addEventListener('click',()=>{editingNote='';tbClearSpecific();$('tbAddSpecific').textContent='Inserir observação'});
+$('tbAddGeneral').addEventListener('click',tbAddGeneral);
+$('tbNotesList').addEventListener('click',e=>{const edit=e.target.closest('[data-tb-edit]'),del=e.target.closest('[data-tb-delete]');if(edit)tbEditNote(edit.dataset.tbEdit);if(del)tbDeleteNote(del.dataset.tbDelete)});
+$('previewReport').addEventListener('click',previewReport);
 $('addSignature').addEventListener('click',()=>{const p=getActive();if(!p)return notify('Selecione um projeto.');const name=$('sigName').value.trim();if(!name)return notify('Informe o nome do signatário.');p.signatures.push({id:uid(),name,role:$('sigRole').value.trim(),date:$('sigDate').value});$('sigName').value='';$('sigRole').value='';$('sigDate').value='';touch(p);notify('Campo de assinatura adicionado.')} );$('signatureList').addEventListener('click',e=>{const b=e.target.closest('[data-del-signature]');const p=getActive();if(b&&p){p.signatures=p.signatures.filter(s=>s.id!==b.dataset.delSignature);touch(p)}});$('saveReport').addEventListener('click',()=>saveProject());$('printPdf').addEventListener('click',printReport);$('exportExcel').addEventListener('click',exportXlsx);
 
 
